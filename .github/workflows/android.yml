@@ -1,6 +1,6 @@
 
 name: Build SA-MP Mobile GTA 2.10
-
+q
 on:
   workflow_dispatch:
   push:
