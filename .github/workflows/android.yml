@@ -1,4 +1,3 @@
-
 name: Build SA-MP Mobile GTA 2.10
 
 on:
@@ -35,27 +34,41 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;26.2.11394342" "cmake;3.22.1"
 
-      - name: Create temporary signing key
+      - name: Prepare permanent signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          mkdir -p "$GITHUB_WORKSPACE/../keys"
-          keytool -genkeypair -v \
-            -keystore "$GITHUB_WORKSPACE/../keys/new.jks" \
-            -storepass 123123 \
-            -keypass 123123 \
-            -alias key0 \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -dname "CN=SA-MP CI Build"
+          set -e
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          mkdir -p "$RUNNER_TEMP/android-signing"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/android-signing/release.p12"
+          chmod 600 "$RUNNER_TEMP/android-signing/release.p12"
+          keytool -list -keystore "$RUNNER_TEMP/android-signing/release.p12" \
+            -storetype PKCS12 \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+            -alias "$ANDROID_KEY_ALIAS" >/dev/null
 
       - name: Build APK
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/android-signing/release.p12
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          set -e
+          test -n "$ANDROID_KEY_PASSWORD"
           chmod +x ./gradlew
           ./gradlew --no-daemon :app:assembleDebug
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/SA-MP-Mobile-GTA-2.10.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: samp-mobile-gta-2.10
-          path: app/build/outputs/apk/debug/*.apk
+          name: SA-MP-Mobile-GTA-2.10
+          path: dist/SA-MP-Mobile-GTA-2.10.apk
           if-no-files-found: error
