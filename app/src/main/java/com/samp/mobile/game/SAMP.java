@@ -12,7 +12,10 @@ import com.samp.mobile.game.ui.AttachEdit;
 import com.samp.mobile.game.ui.CustomKeyboard;
 import com.samp.mobile.game.ui.LoadingScreen;
 import com.samp.mobile.game.ui.dialog.DialogManager;
+import com.samp.mobile.launcher.util.ConfigValidator;
 import com.samp.mobile.launcher.util.SharedPreferenceCore;
+
+import java.io.File;
 import com.samp.mobile.launcher.util.SignatureChecker;
 
 import java.io.UnsupportedEncodingException;
@@ -170,6 +173,17 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
     public void onCreate(Bundle savedInstanceState) {
         Log.i(TAG, "**** onCreate");
         super.onCreate(savedInstanceState);
+
+        // Ensure native startup has the settings file it requires.
+        ConfigValidator.validateConfigFiles(this);
+        File externalFilesDir = getExternalFilesDir(null);
+        File settingsFile = externalFilesDir == null
+                ? null : new File(externalFilesDir, "SAMP/settings.ini");
+        if (settingsFile == null || !settingsFile.isFile() || settingsFile.length() == 0) {
+            Log.e(TAG, "Cannot start SA-MP: settings.ini is unavailable");
+            finish();
+            return;
+        }
 
         //if(!SignatureChecker.isSignatureValid(this, getPackageName()))
         //{
