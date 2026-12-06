@@ -172,10 +172,11 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
     @Override
     public void onCreate(Bundle savedInstanceState) {
         Log.i(TAG, "**** onCreate");
-        super.onCreate(savedInstanceState);
 
-        // Ensure native startup has the settings file it requires.
+        // Create required native settings before the superclass starts the game.
         ConfigValidator.validateConfigFiles(this);
+
+        super.onCreate(savedInstanceState);
         File externalFilesDir = getExternalFilesDir(null);
         File settingsFile = externalFilesDir == null
                 ? null : new File(externalFilesDir, "SAMP/settings.ini");
