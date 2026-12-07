@@ -498,6 +498,7 @@ void CNetGame::ProcessConnecting()
 		//if (pUI) pUI->chat()->addDebugMessage("Connecting to %s:%d...", m_szHostOrIp, m_iPort);
 		if (pUI) pUI->chat()->addDebugMessage("Connecting to Server...");
 
+        FLog("[dbg:netgame] Attempting RakNet Connect to %s:%d", m_szHostOrIp, m_iPort);
 		m_pRakClient->Connect(m_szHostOrIp, m_iPort, 0, 0, 2);
 		
 		// voice fix voice not connect when restart
@@ -510,6 +511,8 @@ void CNetGame::ProcessConnecting()
 // 0.3.7
 void gen_auth_key(char buf[260], char* auth_in);
 void CNetGame::Packet_AuthKey(Packet *pkt)
+    FLog("[dbg:netgame] Packet_AuthKey received! Length: %d", pkt->length);
+    FLog("[dbg:netgame] Packet_AuthKey received! Length: %d", pkt->length);
 {
 	uint8_t byteAuthLen;
 	char szAuth[260], szAuthKey[269];
