@@ -172,10 +172,35 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
     @Override
     public void onCreate(Bundle savedInstanceState) {
         Log.i(TAG, "**** onCreate");
-        super.onCreate(savedInstanceState);
 
-        // Ensure native startup has the settings file it requires.
+        // --- All Files Access check (Android 11+). Must run before any native init. ---
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            if (!android.os.Environment.isExternalStorageManager()) {
+                Log.w(TAG, "MANAGE_EXTERNAL_STORAGE not granted; requesting.");
+                try {
+                    android.content.Intent intent = new android.content.Intent(
+                            android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
+                    intent.setData(android.net.Uri.parse("package:" + getPackageName()));
+                    startActivity(intent);
+                    Toast.makeText(this,
+                            "Please enable 'All files access' so the game can read its data.",
+                            Toast.LENGTH_LONG).show();
+                } catch (Exception e) {
+                    Log.e(TAG, "Failed to open All Files Access settings", e);
+                    Toast.makeText(this,
+                            "Could not open storage permission settings.",
+                            Toast.LENGTH_LONG).show();
+                }
+                finish();
+                return;
+            }
+        }
+        // --- end permission check ---
+
+        // Create required native settings before the superclass starts the game.
         ConfigValidator.validateConfigFiles(this);
+
+        super.onCreate(savedInstanceState);
         File externalFilesDir = getExternalFilesDir(null);
         File settingsFile = externalFilesDir == null
                 ? null : new File(externalFilesDir, "SAMP/settings.ini");
@@ -274,4 +299,4 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
         //mKeyboard.onHeightChanged(height);
         //mDialog.onHeightChanged(height);
     }
-}
+                      }
