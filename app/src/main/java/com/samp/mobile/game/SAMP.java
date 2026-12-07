@@ -299,4 +299,4 @@ public class SAMP extends GTASA implements CustomKeyboard.InputListener, HeightP
         //mKeyboard.onHeightChanged(height);
         //mDialog.onHeightChanged(height);
     }
-}
+                      }
