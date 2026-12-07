@@ -32,7 +32,7 @@ CSettings::CSettings()
 	m_Settings.szHost[length] = '\0';
 	length = reader.Get("client", "password", "").copy(m_Settings.szPassword, MAX_SETTINGS_STRING);
 	m_Settings.szPassword[length] = '\0';
-    length = reader.Get("client", "version", "0.3.7").copy(m_Settings.szVersion, MAX_SETTINGS_STRING);
+    length = reader.Get("client", "version", "0.3.7-R5").copy(m_Settings.szVersion, MAX_SETTINGS_STRING);
     m_Settings.szVersion[length] = '\0';
 	m_Settings.iPort = reader.GetInteger("client", "port", 7777);
     FLog("[dbg:settings] Parsed Host: %s, Port: %d", m_Settings.szHost, m_Settings.iPort);
