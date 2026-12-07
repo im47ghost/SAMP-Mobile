@@ -23,7 +23,7 @@ public class WarMedia extends WarGamepad
                 File externalFilesDir = getExternalFilesDir(null);
                 String absolutePath = externalFilesDir.getAbsolutePath();
                 this.baseDirectoryRoot = absolutePath.substring(0, absolutePath.indexOf("/Android"));
-                return Environment.getExternalStorageDirectory().getAbsolutePath() + "/GTA/";
+                return externalFilesDir.getAbsolutePath() + "/";
             } catch (Exception e)
             {
             }
@@ -332,4 +332,4 @@ public class WarMedia extends WarGamepad
     public void PlayMovieInWindow(String inFilename, int x, int y, int width, int height, float inVolume, int inOffset, int inLength, int looping, boolean forceSize) {
         System.out.println("**** PlayMovieInWindow ");
     }
-}
+        }
