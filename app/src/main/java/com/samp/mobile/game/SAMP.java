@@ -1,4 +1,4 @@
-package com.samp.mobile.game;
+package com.samp.mobile.game
 
 import android.os.Bundle;
 import android.util.Log;
