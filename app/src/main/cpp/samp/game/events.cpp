@@ -84,8 +84,8 @@ void ProcessIncommingEvent(PLAYERID playerId, int iEventType,
 										if (pCurrentVehicle) {
 											pCurrentVehicle->LinkToInterior(dwParam3);
 										}
-										pLocalPlayerPed->m_pPed->SetInterior(dwParam3, false);
-										pLocalPlayerPed->TogglePlayerControllable(false);
+										// pLocalPlayerPed->m_pPed->SetInterior(dwParam3, false);
+										// pLocalPlayerPed->TogglePlayerControllable(false);
 									}
 									else
 									{
