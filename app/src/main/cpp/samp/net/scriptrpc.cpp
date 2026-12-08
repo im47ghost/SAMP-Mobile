@@ -1508,7 +1508,7 @@ void ScrTogglePlayerControllable(RPCParameters* rpcParams)
 	RakNet::BitStream bsData(Data, (iBitLength / 8) + 1, false);
 	bsData.Read(byteControllable);
 
-        if (pNetGame && pNetGame->GetGameState() == GAMESTATE_CLASS_SELECTION) return;
+        if (pNetGame && pNetGame->GetGameState() == GAMESTATE_CONNECTED) return;
 	pGame->FindPlayerPed()->TogglePlayerControllable(byteControllable);
 }
 
