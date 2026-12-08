@@ -17,6 +17,7 @@ void ProcessIncommingEvent(PLAYERID playerId, int iEventType,
 	uint32_t dwParam1, uint32_t dwParam2, uint32_t dwParam3)
 {
 	if (pNetGame == nullptr) return;
+    FLog("[dbg:events] Incoming Event: %d", iEventType);
 	if (bFirstSpawn) return;
 
 	CVehiclePool* pVehiclePool = pNetGame->GetVehiclePool();
