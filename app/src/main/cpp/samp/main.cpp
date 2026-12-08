@@ -443,7 +443,7 @@ void FLog(const char* fmt, ...)
 	va_end(arg);
 
 	LOGI("%s", buffer);
-	firebase::crashlytics::Log(buffer);
+	// firebase::crashlytics::Log(buffer);
 
 	if (flLog == nullptr) return;
 	fprintf(flLog, "%s\n", buffer);
